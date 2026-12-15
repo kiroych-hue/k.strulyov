@@ -10,3 +10,6 @@
 make db
 make check
 make dump
+
+для прогона запросов
+for %f in (queries\*.sql) do @echo === %f === && "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d k_strulyov -v ON_ERROR_STOP=1 -f "%f" 
