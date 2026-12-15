@@ -1,0 +1,56 @@
+erDiagram
+    regulator ||--o{ inflation : sets
+    regulator ||--o{ key_rate : sets
+    regulator ||--o{ market_index : oversees
+    regulator ||--o{ exchange_rate : publishes
+    currency ||--o{ exchange_rate : has
+    currency ||--o{ currency_market_index : links
+    market_index ||--o{ currency_market_index : links
+
+    regulator {
+        bigint regulator_id PK
+        text short_name
+        text full_name
+        text country
+        text website
+    }
+    currency {
+        bigint currency_id PK
+        text code
+        text name
+        text country
+        boolean is_active
+    }
+    exchange_rate {
+        bigint exchange_rate_id PK
+        bigint currency_id FK
+        bigint regulator_id FK
+        date rate_date
+        numeric rate_value
+    }
+    market_index {
+        bigint market_index_id PK
+        bigint regulator_id FK
+        text index_code
+        date trade_date
+        numeric index_value
+    }
+    currency_market_index {
+        bigint currency_id PK
+        bigint market_index_id PK
+        text relation_type
+    }
+    key_rate {
+        bigint key_rate_id PK
+        bigint regulator_id FK
+        date decision_date
+        daterange valid_period
+        numeric rate_value
+    }
+    inflation {
+        bigint inflation_id PK
+        bigint regulator_id FK
+        date period_date
+        numeric inflation_value
+        text period_type
+    }
