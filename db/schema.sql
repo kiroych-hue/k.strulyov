@@ -33,7 +33,6 @@ references currency (currency_id) on delete restrict on update cascade,
 constraint fk_exchange_rate_regulator foreign key (regulator_id)
 references regulator (regulator_id) on delete restrict on update cascade
 );
-create index ix_exchange_rate_currency_id on exchange_rate (currency_id);
 create index ix_exchange_rate_regulator_id on exchange_rate (regulator_id);
 create index ix_exchange_rate_rate_date on exchange_rate (rate_date);
 

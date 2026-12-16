@@ -2,21 +2,46 @@
 -- PostgreSQL database dump
 --
 
+\restrict gzOkDRTULJZ9AoPhtF6Z6hU01esrqr2GvuUYhz5ZRMFDyaejN5QA4wQRQ9RTIbj
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
 
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
 
 DROP DATABASE IF EXISTS "k.strulyov";
 --
 -- Name: k.strulyov; Type: DATABASE; Schema: -; Owner: -
 --
 
-CREATE DATABASE "k.strulyov" WITH TEMPLATE = template0 ENCODING = 'UTF8';
+CREATE DATABASE "k.strulyov" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'Russian_Russia.1251';
 
 
+\unrestrict gzOkDRTULJZ9AoPhtF6Z6hU01esrqr2GvuUYhz5ZRMFDyaejN5QA4wQRQ9RTIbj
 \connect "k.strulyov"
+\restrict gzOkDRTULJZ9AoPhtF6Z6hU01esrqr2GvuUYhz5ZRMFDyaejN5QA4wQRQ9RTIbj
 
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
 
 --
 -- Name: btree_gist; Type: EXTENSION; Schema: -; Owner: -
@@ -24,6 +49,17 @@ CREATE DATABASE "k.strulyov" WITH TEMPLATE = template0 ENCODING = 'UTF8';
 
 CREATE EXTENSION IF NOT EXISTS btree_gist WITH SCHEMA public;
 
+
+--
+-- Name: EXTENSION btree_gist; Type: COMMENT; Schema: -; Owner: -
+--
+
+COMMENT ON EXTENSION btree_gist IS 'support for indexing common datatypes in GiST';
+
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
 
 --
 -- Name: currency; Type: TABLE; Schema: public; Owner: -
@@ -631,3 +667,6 @@ ALTER TABLE ONLY public.market_index
 --
 -- PostgreSQL database dump complete
 --
+
+\unrestrict gzOkDRTULJZ9AoPhtF6Z6hU01esrqr2GvuUYhz5ZRMFDyaejN5QA4wQRQ9RTIbj
+
