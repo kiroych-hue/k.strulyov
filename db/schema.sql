@@ -77,7 +77,6 @@ constraint fk_key_rate_regulator foreign key (regulator_id)
 references regulator (regulator_id) on delete restrict on update cascade,
 constraint ex_key_rate_no_overlap exclude using gist (regulator_id with =, valid_period with &&)
 );
-create index ix_key_rate_regulator_id on key_rate (regulator_id);
 create index ix_key_rate_valid_period on key_rate using gist (valid_period);
 
 create table inflation (
