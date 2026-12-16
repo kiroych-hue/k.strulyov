@@ -5,7 +5,7 @@
 ## Запуск
 
 Через `make`:
-
+chcp 1251
 ```cmd
 make db
 make check
