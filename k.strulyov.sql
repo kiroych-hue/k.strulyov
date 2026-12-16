@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict uFfIgs185AhvWrTK5rTjH9v5EBYb6CFy4RL0z2odwv8rP4i8hvKtBZoSMguH8wm
+\restrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -19,17 +19,17 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-DROP DATABASE IF EXISTS k_strulyov;
+DROP DATABASE IF EXISTS "k.strulyov";
 --
--- Name: k_strulyov; Type: DATABASE; Schema: -; Owner: -
+-- Name: k.strulyov; Type: DATABASE; Schema: -; Owner: -
 --
 
-CREATE DATABASE k_strulyov WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'Russian_Russia.1251';
+CREATE DATABASE "k.strulyov" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'Russian_Russia.1251';
 
 
-\unrestrict uFfIgs185AhvWrTK5rTjH9v5EBYb6CFy4RL0z2odwv8rP4i8hvKtBZoSMguH8wm
-\connect k_strulyov
-\restrict uFfIgs185AhvWrTK5rTjH9v5EBYb6CFy4RL0z2odwv8rP4i8hvKtBZoSMguH8wm
+\unrestrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
+\connect "k.strulyov"
+\restrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -662,5 +662,5 @@ ALTER TABLE ONLY public.market_index
 -- PostgreSQL database dump complete
 --
 
-\unrestrict uFfIgs185AhvWrTK5rTjH9v5EBYb6CFy4RL0z2odwv8rP4i8hvKtBZoSMguH8wm
+\unrestrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
 

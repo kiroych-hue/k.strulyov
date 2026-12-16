@@ -1,7 +1,7 @@
-drop database if exists course_db;
-create database course_db encoding 'UTF8';
+drop database if exists "k.strulyov";
+create database "k.strulyov" encoding 'UTF8';
 
-\connect course_db
+\connect "k.strulyov"
 
 create extension if not exists btree_gist;
 
