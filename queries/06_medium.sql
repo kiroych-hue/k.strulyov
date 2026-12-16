@@ -1,10 +1,11 @@
-SELECT
-r.short_name AS regulator_short_name,
-inf.inflation_id,
-inf.period_date,
-inf.period_type,
-inf.inflation_value
-FROM inflation AS inf
-JOIN regulator AS r
-ON r.regulator_id = inf.regulator_id
-ORDER BY inf.period_date DESC, r.short_name ASC, inf.inflation_id ASC;
+-- ƒл€ каждой валюты: число записей курса, средний и максимальный курс.
+-- ¬алюты без курсов тоже вывод€тс€.
+select c.code,
+       c.name,
+       count(er.exchange_rate_id) as rate_records_count,
+       round(avg(er.rate_value), 4) as avg_rate_value,
+       max(er.rate_value) as max_rate_value
+from currency as c
+left join exchange_rate as er on er.currency_id = c.currency_id
+group by c.currency_id, c.code, c.name
+order by rate_records_count desc, c.code;

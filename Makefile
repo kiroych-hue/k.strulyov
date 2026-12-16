@@ -15,14 +15,14 @@ DROPDB := "$(PG_BIN)\dropdb.exe" -U $(PGUSER)
 # база с нуля из рукописных файлов
 db:
 	$(DROPDB) --if-exists $(DB_NAME)
-	$(CREATEDB) -E UTF8 -T template0 $(DB_NAME)
+	$(CREATEDB) -E UTF8 -T template0 --locale=C $(DB_NAME)
 	$(PSQL) -d $(DB_NAME) -f db/schema.sql
 	$(PSQL) -d $(DB_NAME) -f db/seed.sql
 
-# дамп из готовой базы; старый файл заменяется только при успехе
 dump:
 	$(PG_DUMP) --no-owner --no-privileges --clean --if-exists --create -f "$(DUMP_FILE).tmp" $(DB_NAME)
-	move /Y "$(DUMP_FILE).tmp" "$(DUMP_FILE)"
+	findstr /v /b /l /c:"SET " /c:"SELECT pg_catalog.set_config" /c:"\\restrict" /c:"\\unrestrict" "$(DUMP_FILE).tmp" > "$(DUMP_FILE)"
+	del "$(DUMP_FILE).tmp"
 
 # проверка, что дамп загружается
 restore:
