@@ -7,7 +7,13 @@ insert into regulator (short_name, full_name, country, website) values
 ('PBOC', 'People''s Bank of China', 'China', 'https://pbc.gov.cn'),
 ('BOE', 'Bank of England', 'United Kingdom', 'https://bankofengland.co.uk'),
 ('BOJ', 'Bank of Japan', 'Japan', 'https://boj.or.jp'),
-('SNB', 'Swiss National Bank', 'Switzerland', null);
+('SNB', 'Swiss National Bank', 'Switzerland', null),
+('BOC', 'Bank of Canada', 'Canada', 'https://bankofcanada.ca'),
+('RBA', 'Reserve Bank of Australia', 'Australia', 'https://rba.gov.au'),
+('RBI', 'Reserve Bank of India', 'India', 'https://rbi.org.in'),
+('NBK', 'National Bank of Kazakhstan', 'Kazakhstan', 'https://nationalbank.kz'),
+('NBRB', 'National Bank of the Republic of Belarus', 'Belarus', 'https://nbrb.by'),
+('MAS', 'Monetary Authority of Singapore', 'Singapore', 'https://mas.gov.sg');
 
 insert into currency (code, name, country, is_active) values
 ('USD', 'US Dollar', 'United States', true),

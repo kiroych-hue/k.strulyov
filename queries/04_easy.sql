@@ -1,8 +1,4 @@
-SELECT
-regulator_id,
-short_name,
-full_name,
-country,
-website
-FROM regulator
-ORDER BY short_name ASC, regulator_id ASC;
+select distinct index_code
+from market_index
+where trade_date >= date '2025-01-01'
+order by index_code;

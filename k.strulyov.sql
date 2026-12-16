@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
+\restrict wftqMq7IayvHZhWfoxR5Y5gtbgngfzRSmy7hQFtoElQIDc12a5ak5u8pIZkWAZy
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -27,9 +27,9 @@ DROP DATABASE IF EXISTS "k.strulyov";
 CREATE DATABASE "k.strulyov" WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'Russian_Russia.1251';
 
 
-\unrestrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
+\unrestrict wftqMq7IayvHZhWfoxR5Y5gtbgngfzRSmy7hQFtoElQIDc12a5ak5u8pIZkWAZy
 \connect "k.strulyov"
-\restrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
+\restrict wftqMq7IayvHZhWfoxR5Y5gtbgngfzRSmy7hQFtoElQIDc12a5ak5u8pIZkWAZy
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -382,6 +382,12 @@ COPY public.regulator (regulator_id, short_name, full_name, country, website) FR
 7	BOE	Bank of England	United Kingdom	https://bankofengland.co.uk
 8	BOJ	Bank of Japan	Japan	https://boj.or.jp
 9	SNB	Swiss National Bank	Switzerland	\N
+10	BOC	Bank of Canada	Canada	https://bankofcanada.ca
+11	RBA	Reserve Bank of Australia	Australia	https://rba.gov.au
+12	RBI	Reserve Bank of India	India	https://rbi.org.in
+13	NBK	National Bank of Kazakhstan	Kazakhstan	https://nationalbank.kz
+14	NBRB	National Bank of the Republic of Belarus	Belarus	https://nbrb.by
+15	MAS	Monetary Authority of Singapore	Singapore	https://mas.gov.sg
 \.
 
 
@@ -424,7 +430,7 @@ SELECT pg_catalog.setval('public.market_index_market_index_id_seq', 9, true);
 -- Name: regulator_regulator_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.regulator_regulator_id_seq', 9, true);
+SELECT pg_catalog.setval('public.regulator_regulator_id_seq', 15, true);
 
 
 --
@@ -662,5 +668,5 @@ ALTER TABLE ONLY public.market_index
 -- PostgreSQL database dump complete
 --
 
-\unrestrict QgKUpMidRh5lvS3COeW3QNsvI1HZTWGcCldVnzSNTZrCRHQbLGeucicJpPLKqzJ
+\unrestrict wftqMq7IayvHZhWfoxR5Y5gtbgngfzRSmy7hQFtoElQIDc12a5ak5u8pIZkWAZy
 

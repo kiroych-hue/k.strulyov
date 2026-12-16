@@ -1,0 +1,25 @@
+BEGIN
+INSERT 0 80000
+DROP INDEX
+ANALYZE
+=== before ===
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=155.23..155.28 rows=23 width=17) (actual time=0.104..0.104 rows=3.00 loops=1)
+   Sort Key: rate_value DESC, currency_id
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=64
+   ->  Bitmap Heap Scan on exchange_rate  (cost=75.23..154.71 rows=23 width=17) (actual time=0.088..0.089 rows=3.00 loops=1)
+         Recheck Cond: (rate_date >= '2025-01-01'::date)
+         Heap Blocks: exact=1
+         Buffers: shared hit=64
+         ->  Bitmap Index Scan on uq_exchange_rate_currency_date  (cost=0.00..75.22 rows=23 width=0) (actual time=0.077..0.077 rows=3.00 loops=1)
+               Index Cond: (rate_date >= '2025-01-01'::date)
+               Index Searches: 17
+               Buffers: shared hit=63
+ Planning:
+   Buffers: shared hit=70
+ Planning Time: 0.313 ms
+ Execution Time: 0.121 ms
+(16 строк)
+
